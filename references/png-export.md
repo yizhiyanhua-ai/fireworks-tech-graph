@@ -44,5 +44,5 @@ NODE_PATH=/tmp/fireworks-tech-graph-puppeteer/node_modules node "$SKILL_ROOT/scr
 ## Known Limits
 
 - `rsvg-convert` can omit complex CSS, filters, and `<foreignObject>` content.
-- CairoSVG can miss CJK or emoji glyphs when the selected system font lacks them.
+- CairoSVG considers only the first font in a CSS family list. On Linux, `export-png` checks installed Chinese fonts via `fc-list` for the default generator font stacks and selects the first available CJK-capable family for labels containing Han characters. The source SVG and Latin-only labels remain unchanged. If no matching font is available, `fallback_notes` reports the missing font; install Noto Sans CJK SC or use Chromium export. Custom font declarations (including a JSON `style_overrides.font_family` value) and hand-authored SVGs keep their chosen typography. CairoSVG can still miss unsupported glyphs or emoji.
 - Use Puppeteer when browser rendering is required; its viewport path preserves the SVG dimensions more reliably than a raw Chrome `--window-size` screenshot.
