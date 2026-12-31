@@ -10,6 +10,7 @@ import tempfile
 
 from svg_canvas import canvas_dimensions
 from interactive_html import sanitize_svg
+from cjk_png import prepare_cairo_svg
 
 
 def export_png(source_path: Path, output_path: Path, width: int = 1920) -> dict:
@@ -33,7 +34,9 @@ def export_png(source_path: Path, output_path: Path, width: int = 1920) -> dict:
         if importlib.util.find_spec("cairosvg") is not None:
             try:
                 import cairosvg
-                cairosvg.svg2png(bytestring=source.encode("utf-8"), write_to=str(temporary),
+                raster_source, font_notes = prepare_cairo_svg(source)
+                errors.extend(font_notes)
+                cairosvg.svg2png(bytestring=raster_source.encode("utf-8"), write_to=str(temporary),
                                 output_width=width, output_height=height)
                 renderer = "cairosvg"
             except Exception as error:
